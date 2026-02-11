@@ -1,15 +1,16 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Upload, 
-  Package, 
-  BarChart3, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  Upload,
+  Package,
+  BarChart3,
+  LogOut,
   Menu,
   Bell,
   Coins,
-  User
+  User,
+  Settings
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
@@ -24,10 +25,9 @@ const SidebarLink = ({ to, icon: Icon, label }: { to: string; icon: any; label: 
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-          isActive 
-            ? 'bg-blue-600 text-white shadow-md' 
-            : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+        `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive
+          ? 'bg-blue-600 text-white shadow-md'
+          : 'text-slate-400 hover:bg-slate-800 hover:text-white'
         }`
       }
     >
@@ -49,6 +49,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
       case '/upload': return 'Importar Datos';
       case '/inventory': return 'Inventario y Stock';
       case '/reports': return 'Informes y Análisis';
+      case '/settings': return 'Configuración';
       default: return 'SAP Traceability';
     }
   };
@@ -56,10 +57,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden">
       {/* Sidebar */}
-      <aside 
-        className={`${
-          isSidebarOpen ? 'w-64' : 'w-20'
-        } bg-slate-900 text-white transition-all duration-300 flex flex-col shadow-xl z-20`}
+      <aside
+        className={`${isSidebarOpen ? 'w-64' : 'w-20'
+          } bg-slate-900 text-white transition-all duration-300 flex flex-col shadow-xl z-20`}
       >
         <div className="p-4 flex items-center justify-between border-b border-slate-700 h-16">
           {isSidebarOpen && <h1 className="text-xl font-bold tracking-tight text-blue-400">SAP Hub</h1>}
@@ -73,16 +73,17 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
           <SidebarLink to="/upload" icon={Upload} label={isSidebarOpen ? "Importar" : ""} />
           <SidebarLink to="/inventory" icon={Package} label={isSidebarOpen ? "Inventario" : ""} />
           <SidebarLink to="/reports" icon={BarChart3} label={isSidebarOpen ? "Reportes" : ""} />
+          <SidebarLink to="/settings" icon={Settings} label={isSidebarOpen ? "Configuración" : ""} />
         </nav>
 
         <div className="p-4 border-t border-slate-700">
-           {isSidebarOpen && (
-             <div className="mb-4 px-4 py-2 bg-slate-800 rounded-lg">
-               <p className="text-xs text-slate-400">Empresa</p>
-               <p className="text-sm font-semibold truncate">{user?.company || 'Mi Empresa'}</p>
-             </div>
-           )}
-           <button 
+          {isSidebarOpen && (
+            <div className="mb-4 px-4 py-2 bg-slate-800 rounded-lg">
+              <p className="text-xs text-slate-400">Empresa</p>
+              <p className="text-sm font-semibold truncate">{user?.company || 'Mi Empresa'}</p>
+            </div>
+          )}
+          <button
             onClick={onLogout}
             className="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-slate-800 hover:text-red-300 rounded-lg w-full transition-colors"
           >
@@ -97,10 +98,10 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
         {/* Header */}
         <header className="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-8 shadow-sm z-10">
           <h2 className="text-xl font-semibold text-slate-800 dark:text-white">{getPageTitle()}</h2>
-          
+
           <div className="flex items-center gap-6">
             {/* Currency Toggler */}
-            <button 
+            <button
               onClick={toggleCurrency}
               className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-full text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition"
               title="Cambiar Moneda"
@@ -117,7 +118,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
                 </span>
               )}
             </div>
-            
+
             <div className="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-700">
               <div className="text-right hidden md:block">
                 <p className="text-sm font-semibold text-slate-800 dark:text-white leading-none">{user?.name}</p>
